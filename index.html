@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bunny Tasks • Tarefas Automatizadas</title>
+    <title>Bunny Tasks • Automação Educacional</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap');
@@ -22,35 +23,25 @@
         }
 
         .hero-bg {
-            background: linear-gradient(135deg, #0D0D0D 0%, #1A1428 100%);
-        }
-
-        .card-hover {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-12px) scale(1.03);
-            box-shadow: 0 25px 50px -12px rgb(124 58 237 / 0.25);
+            background: linear-gradient(135deg, #0D0D0D 0%, #1F1728 100%);
         }
 
         .glass {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
         }
 
         .purple-glow {
-            box-shadow: 0 0 25px -5px rgb(124 58 237),
-                        0 0 10px -5px rgb(124 58 237);
-        }
-
-        .bunny-logo {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
+            box-shadow: 0 0 20px -5px rgb(124 58 237);
         }
 
         .nav-link {
@@ -62,269 +53,189 @@
             position: absolute;
             width: 0;
             height: 2px;
-            bottom: -4px;
+            bottom: -2px;
             left: 0;
             background-color: #7C3AED;
-            transition: all 0.3s ease;
+            transition: width 0.3s ease;
         }
         
         .nav-link:hover:after {
             width: 100%;
         }
 
-        .section-header {
-            position: relative;
-        }
-        
-        .section-header:after {
-            content: '';
-            position: absolute;
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(to right, #7C3AED, #C084FC);
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 9999px;
-        }
-
-        .timer {
-            font-variant-numeric: tabular-nums;
+        .anime-hero {
+            filter: drop-shadow(0 25px 25px rgb(124 58 237 / 0.3));
         }
     </style>
 </head>
-<body class="tail-container bg-[#0D0D0D] text-white overflow-x-hidden">
+<body class="tail-container bg-[#0D0D0D] text-white">
     <!-- HEADER -->
-    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#0D0D0D]/80 backdrop-blur-lg">
-        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
-            <!-- Logo -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#0D0D0D]/90 backdrop-blur-md">
+        <div class="max-w-screen-2xl mx-auto px-6 py-5 flex items-center justify-between">
             <div class="flex items-center gap-x-3">
-                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-violet-500 rounded-2xl flex items-center justify-center bunny-logo">
-                    <span class="text-3xl">🐰</span>
+                <div class="w-9 h-9 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl flex items-center justify-center">
+                    <i data-lucide="rabbit" class="w-5 h-5"></i>
                 </div>
-                <div>
-                    <span class="heading-font text-2xl font-semibold tracking-tighter">Bunny Tasks</span>
-                </div>
+                <span class="heading-font text-2xl font-semibold tracking-tight">Bunny Tasks</span>
             </div>
 
-            <!-- Menu -->
             <nav class="hidden md:flex items-center gap-x-8 text-sm font-medium">
-                <a href="#" onclick="navigateToSection('hero')" class="nav-link text-gray-300 hover:text-white transition-colors">Início</a>
-                <a href="#" onclick="navigateToSection('planos')" class="nav-link text-gray-300 hover:text-white transition-colors">Planos</a>
-                <a href="#" onclick="navigateToSection('como-funciona')" class="nav-link text-gray-300 hover:text-white transition-colors">Como Funciona</a>
-                <a href="#" onclick="navigateToSection('plataformas')" class="nav-link text-gray-300 hover:text-white transition-colors">Plataformas</a>
-                <a href="#" class="nav-link text-gray-300 hover:text-white transition-colors">Contato</a>
+                <a href="#hero" class="nav-link text-gray-300 hover:text-white">Início</a>
+                <a href="#plataformas" class="nav-link text-gray-300 hover:text-white">Plataformas</a>
+                <a href="#planos" class="nav-link text-gray-300 hover:text-white">Planos</a>
+                <a href="#como-funciona" class="nav-link text-gray-300 hover:text-white">Como Funciona</a>
             </nav>
 
-            <div class="flex items-center gap-x-4">
-                <button onclick="showPaymentModal(null)" 
-                        class="px-6 py-2.5 text-sm font-semibold rounded-2xl border border-white/20 hover:border-white/40 transition-all">
+            <div class="flex items-center gap-x-3">
+                <button onclick="showLoginModal()" 
+                        class="px-5 py-2 text-sm font-medium rounded-2xl border border-white/20 hover:border-white/40 transition-colors">
                     Entrar
                 </button>
                 <button onclick="showPaymentModal(null)" 
-                        class="px-6 py-2.5 bg-[#7C3AED] hover:bg-violet-600 text-white font-semibold rounded-2xl transition-all purple-glow flex items-center gap-x-2">
-                    <span>Comprar Agora</span>
-                    <i class="fas fa-arrow-right text-xs"></i>
+                        class="px-6 py-2.5 bg-[#7C3AED] hover:bg-violet-600 rounded-2xl font-semibold flex items-center gap-x-2 transition-all purple-glow">
+                    <span>Começar</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- HERO -->
-    <section id="hero" class="hero-bg min-h-screen flex items-center pt-20">
-        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
-            <div class="pt-12 md:pt-0">
-                <div class="inline-flex items-center gap-x-2 bg-white/10 text-white text-sm px-5 py-2 rounded-3xl mb-6">
-                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                    <span class="font-medium">Disponível 24h • Pagamento via PIX</span>
-                </div>
-                
-                <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
-                    Concluímos suas<br>tarefas enquanto<br>você <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-purple-500">economiza tempo</span>.
-                </h1>
-                
-                <p class="text-xl text-gray-400 max-w-md mb-10">
-                    Automatizamos suas atividades nas principais plataformas educacionais com rapidez e segurança.
-                </p>
-                
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="document.getElementById('planos').scrollIntoView({ behavior: 'smooth' })" 
-                            class="px-8 py-4 bg-white text-black font-semibold rounded-3xl flex items-center gap-x-3 hover:scale-105 transition-transform">
-                        Ver Planos
-                        <i class="fas fa-arrow-down"></i>
-                    </button>
-                    
-                    <button onclick="showPaymentModal(null)" 
-                            class="px-8 py-4 border border-white/30 hover:border-white/60 font-semibold rounded-3xl transition-all">
-                        Comprar Agora
-                    </button>
-                </div>
-                
-                <div class="mt-12 flex items-center gap-x-8 text-sm">
-                    <div class="flex -space-x-4">
-                        <div class="w-8 h-8 bg-purple-500 rounded-2xl border-2 border-[#0D0D0D] flex items-center justify-center text-xs">📚</div>
-                        <div class="w-8 h-8 bg-violet-500 rounded-2xl border-2 border-[#0D0D0D] flex items-center justify-center text-xs">🏫</div>
+    <section id="hero" class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="max-w-screen-2xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center rounded-full bg-white/5 px-4 py-1.5 text-sm mb-6">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse mr-2"></div>
+                        Entrega rápida • PIX instantâneo
                     </div>
-                    <div>
-                        <div class="text-emerald-400 font-medium">+4.872 alunos</div>
-                        <div class="text-gray-500 text-xs">já economizaram tempo</div>
+                    
+                    <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
+                        Suas tarefas concluídas.<br>
+                        Seu tempo preservado.
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 mb-10">
+                        Automatização profissional para Wayground, Inglês Paraná, Plurall, Khan Academy e mais.
+                    </p>
+                    
+                    <div class="flex gap-4">
+                        <button onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})" 
+                                class="flex-1 md:flex-none px-8 py-5 bg-white text-black rounded-3xl font-semibold text-lg hover:scale-105 transition-transform">
+                            Ver Planos
+                        </button>
+                        <button onclick="showPaymentModal(null)" 
+                                class="flex-1 md:flex-none px-8 py-5 border border-white/30 rounded-3xl font-medium text-lg hover:bg-white/5 transition-colors">
+                            Comprar Agora
+                        </button>
                     </div>
                 </div>
             </div>
             
-            <!-- Hero Illustration -->
-            <div class="relative flex justify-center">
-                <div class="relative w-full max-w-lg">
-                    <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-violet-500/20 rounded-[4rem] blur-3xl"></div>
-                    <div class="relative bg-[#1A1428] border border-white/10 rounded-3xl p-8 shadow-2xl">
-                        <div class="aspect-square bg-gradient-to-br from-[#2A1F4D] to-[#1A1428] rounded-2xl flex items-center justify-center relative overflow-hidden">
-                            <!-- Bunny Illustration -->
-                            <div class="text-[180px] leading-none bunny-logo">🐰</div>
-                            <div class="absolute bottom-12 right-12 bg-white/10 backdrop-blur-md px-6 py-3 rounded-2xl border border-white/20">
-                                <div class="flex items-center gap-x-3 text-sm">
-                                    <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
-                                    <span class="font-medium">Concluindo tarefa...</span>
-                                </div>
-                            </div>
-                            <!-- Notebook -->
-                            <div class="absolute top-12 left-12 w-40 h-28 bg-white/10 border border-white/30 rounded-xl p-3">
-                                <div class="w-full h-2 bg-white/30 rounded mb-2"></div>
-                                <div class="space-y-1">
-                                    <div class="h-1.5 bg-white/30 rounded w-3/4"></div>
-                                    <div class="h-1.5 bg-white/30 rounded w-11/12"></div>
-                                    <div class="h-1.5 bg-white/30 rounded w-2/3"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- Hero Image -->
+            <div class="md:col-span-5 relative">
+                <img id="hero-image" 
+                     src="https://picsum.photos/id/1015/800/900" 
+                     alt="Estudante anime" 
+                     class="anime-hero w-full max-w-md mx-auto rounded-[3rem] shadow-2xl border border-white/10">
             </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-widest text-gray-400 mb-2">ROLE PARA EXPLORAR</div>
+            <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce"></i>
         </div>
     </section>
 
     <!-- PLATAFORMAS -->
-    <section id="plataformas" class="py-24 bg-black">
-        <div class="max-w-screen-2xl mx-auto px-8">
+    <section id="plataformas" class="py-24">
+        <div class="max-w-screen-2xl mx-auto px-6">
             <div class="text-center mb-16">
-                <span class="px-4 py-2 text-xs tracking-widest font-mono bg-white/5 rounded-full">SUPORTE TOTAL</span>
-                <h2 class="heading-font text-5xl font-semibold mt-4">Plataformas que atendemos</h2>
+                <span class="text-purple-400 text-sm font-medium tracking-widest">PLATAFORMAS SUPORTADAS</span>
+                <h2 class="heading-font text-5xl font-semibold mt-3">Trabalhamos com as melhores</h2>
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <!-- Card 1 -->
-                <div class="card-hover glass border border-white/10 rounded-3xl p-8 text-center group">
-                    <div class="h-16 w-16 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center text-4xl transition-transform group-hover:rotate-12">📖</div>
-                    <h3 class="font-semibold text-xl">Wayground</h3>
-                    <p class="text-gray-400 text-sm mt-2">Atividades e avaliações</p>
+                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
+                    <div class="text-5xl mb-6">📘</div>
+                    <h3 class="font-semibold">Wayground</h3>
                 </div>
-                
-                <!-- Card 2 -->
-                <div class="card-hover glass border border-white/10 rounded-3xl p-8 text-center group">
-                    <div class="h-16 w-16 mx-auto mb-6 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-4xl transition-transform group-hover:rotate-12">🇧🇷</div>
-                    <h3 class="font-semibold text-xl">Inglês Paraná</h3>
-                    <p class="text-gray-400 text-sm mt-2">Levels completos</p>
+                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
+                    <div class="text-5xl mb-6">🇧🇷</div>
+                    <h3 class="font-semibold">Inglês Paraná</h3>
                 </div>
-                
-                <!-- Card 3 -->
-                <div class="card-hover glass border border-white/10 rounded-3xl p-8 text-center group">
-                    <div class="h-16 w-16 mx-auto mb-6 bg-gradient-to-br from-red-500 to-orange-400 rounded-2xl flex items-center justify-center text-4xl transition-transform group-hover:rotate-12">📚</div>
-                    <h3 class="font-semibold text-xl">Plurall</h3>
-                    <p class="text-gray-400 text-sm mt-2">Livros digitais</p>
+                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
+                    <div class="text-5xl mb-6">📖</div>
+                    <h3 class="font-semibold">Plurall</h3>
                 </div>
-                
-                <!-- Card 4 -->
-                <div class="card-hover glass border border-white/10 rounded-3xl p-8 text-center group">
-                    <div class="h-16 w-16 mx-auto mb-6 bg-gradient-to-br from-green-500 to-emerald-400 rounded-2xl flex items-center justify-center text-4xl transition-transform group-hover:rotate-12">📊</div>
-                    <h3 class="font-semibold text-xl">Khan Academy</h3>
-                    <p class="text-gray-400 text-sm mt-2">Exercícios e cursos</p>
+                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
+                    <div class="text-5xl mb-6">📊</div>
+                    <h3 class="font-semibold">Khan Academy</h3>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- PLANOS -->
-    <section id="planos" class="py-24">
-        <div class="max-w-screen-2xl mx-auto px-8">
+    <section id="planos" class="py-24 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-6">
             <div class="text-center mb-16">
-                <h2 class="heading-font text-5xl font-semibold">Escolha seu plano</h2>
-                <p class="text-gray-400 mt-3 max-w-md mx-auto">Pagamentos únicos via PIX. Sem mensalidades.</p>
+                <h2 class="heading-font text-5xl font-semibold">Planos Simples e Transparentes</h2>
             </div>
             
             <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <!-- Plano Básico -->
-                <div class="glass border border-white/10 rounded-3xl p-8 card-hover flex flex-col">
-                    <div class="flex-1">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <span class="text-4xl">🐰</span>
-                                <h3 class="heading-font text-3xl font-semibold mt-4">Básico</h3>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-4xl font-semibold">R$15</span>
-                                <span class="block text-xs text-gray-400">uma vez</span>
-                            </div>
+                <!-- Básico -->
+                <div class="glass border border-white/10 rounded-3xl p-8 flex flex-col card-hover">
+                    <div class="flex justify-between">
+                        <div class="text-4xl">🌱</div>
+                        <div class="text-right">
+                            <div class="text-4xl font-bold">R$15</div>
+                            <div class="text-xs text-gray-400">PIX único</div>
                         </div>
-                        <ul class="mt-10 space-y-4 text-gray-300">
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> 1 Plataforma</li>
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> 1 Level Inglês Paraná</li>
-                        </ul>
                     </div>
-                    <button onclick="showPaymentModal(0)" 
-                            class="mt-12 w-full py-4 border border-white/30 hover:bg-white/5 rounded-2xl font-medium transition-colors">
-                        Escolher Básico
-                    </button>
+                    <h3 class="heading-font text-3xl font-semibold mt-8">Básico</h3>
+                    <ul class="mt-8 space-y-4 flex-1">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 1 Plataforma</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 1 Level</li>
+                    </ul>
+                    <button onclick="showPaymentModal(0)" class="mt-10 w-full py-4 rounded-2xl border border-white/30 hover:bg-white/5 font-medium">Selecionar</button>
                 </div>
                 
-                <!-- Plano Intermediário -->
-                <div class="glass border-2 border-[#7C3AED] rounded-3xl p-8 card-hover flex flex-col relative scale-105">
-                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#7C3AED] text-white text-xs font-bold px-6 py-1 rounded-3xl">MAIS POPULAR</div>
-                    
-                    <div class="flex-1">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <span class="text-4xl">⭐</span>
-                                <h3 class="heading-font text-3xl font-semibold mt-4">Intermediário</h3>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-4xl font-semibold">R$25</span>
-                                <span class="block text-xs text-gray-400">uma vez</span>
-                            </div>
+                <!-- Intermediário -->
+                <div class="glass border-2 border-[#7C3AED] rounded-3xl p-8 flex flex-col card-hover relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#7C3AED] px-6 py-1 text-xs font-bold rounded-full">MAIS POPULAR</div>
+                    <div class="flex justify-between">
+                        <div class="text-4xl">⭐</div>
+                        <div class="text-right">
+                            <div class="text-4xl font-bold">R$25</div>
+                            <div class="text-xs text-gray-400">PIX único</div>
                         </div>
-                        <ul class="mt-10 space-y-4 text-gray-300">
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> 2 Plataformas</li>
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> 2 Levels Inglês Paraná</li>
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> Suporte prioritário</li>
-                        </ul>
                     </div>
-                    <button onclick="showPaymentModal(1)" 
-                            class="mt-12 w-full py-4 bg-[#7C3AED] hover:bg-violet-700 text-white rounded-2xl font-semibold transition-all purple-glow">
-                        Escolher Intermediário
-                    </button>
+                    <h3 class="heading-font text-3xl font-semibold mt-8">Intermediário</h3>
+                    <ul class="mt-8 space-y-4 flex-1">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 2 Plataformas</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 2 Levels</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> Suporte prioritário</li>
+                    </ul>
+                    <button onclick="showPaymentModal(1)" class="mt-10 w-full py-4 bg-[#7C3AED] hover:bg-violet-700 rounded-2xl font-semibold">Selecionar</button>
                 </div>
                 
-                <!-- Plano Completo -->
-                <div class="glass border border-white/10 rounded-3xl p-8 card-hover flex flex-col">
-                    <div class="flex-1">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <span class="text-4xl">👑</span>
-                                <h3 class="heading-font text-3xl font-semibold mt-4">Completo</h3>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-4xl font-semibold">R$35</span>
-                                <span class="block text-xs text-gray-400">uma vez</span>
-                            </div>
+                <!-- Completo -->
+                <div class="glass border border-white/10 rounded-3xl p-8 flex flex-col card-hover">
+                    <div class="flex justify-between">
+                        <div class="text-4xl">👑</div>
+                        <div class="text-right">
+                            <div class="text-4xl font-bold">R$35</div>
+                            <div class="text-xs text-gray-400">PIX único</div>
                         </div>
-                        <ul class="mt-10 space-y-4 text-gray-300">
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> Todas as plataformas</li>
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> 3 Levels Inglês Paraná</li>
-                            <li class="flex items-center gap-x-3"><i class="fas fa-check text-emerald-400"></i> Suporte VIP</li>
-                        </ul>
                     </div>
-                    <button onclick="showPaymentModal(2)" 
-                            class="mt-12 w-full py-4 border border-white/30 hover:bg-white/5 rounded-2xl font-medium transition-colors">
-                        Escolher Completo
-                    </button>
+                    <h3 class="heading-font text-3xl font-semibold mt-8">Completo</h3>
+                    <ul class="mt-8 space-y-4 flex-1">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> Todas plataformas</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 3 Levels</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> Suporte VIP</li>
+                    </ul>
+                    <button onclick="showPaymentModal(2)" class="mt-10 w-full py-4 rounded-2xl border border-white/30 hover:bg-white/5 font-medium">Selecionar</button>
                 </div>
             </div>
         </div>
@@ -332,223 +243,173 @@
 
     <!-- COMO FUNCIONA -->
     <section id="como-funciona" class="py-24 bg-black">
-        <div class="max-w-screen-2xl mx-auto px-8">
-            <div class="text-center mb-16">
-                <h2 class="heading-font text-5xl font-semibold">Como funciona</h2>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                <!-- Step 1 -->
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10">
                 <div class="text-center">
-                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-purple-500 to-violet-400 rounded-3xl flex items-center justify-center text-4xl mb-6 shadow-xl">1️⃣</div>
-                    <h4 class="font-semibold text-2xl mb-2">Escolha um plano</h4>
-                    <p class="text-gray-400">Selecione o pacote ideal para suas necessidades.</p>
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-3xl mb-6">1</div>
+                    <h4 class="font-semibold text-xl">Escolha o plano</h4>
+                    <p class="text-gray-400 mt-3">Selecione o que melhor atende sua necessidade.</p>
                 </div>
-                <!-- Step 2 -->
                 <div class="text-center">
-                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-purple-500 to-violet-400 rounded-3xl flex items-center justify-center text-4xl mb-6 shadow-xl">2️⃣</div>
-                    <h4 class="font-semibold text-2xl mb-2">Faça o pagamento</h4>
-                    <p class="text-gray-400">PIX instantâneo e seguro.</p>
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-3xl mb-6">2</div>
+                    <h4 class="font-semibold text-xl">Pague via PIX</h4>
+                    <p class="text-gray-400 mt-3">Pagamento instantâneo e seguro.</p>
                 </div>
-                <!-- Step 3 -->
                 <div class="text-center">
-                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-purple-500 to-violet-400 rounded-3xl flex items-center justify-center text-4xl mb-6 shadow-xl">3️⃣</div>
-                    <h4 class="font-semibold text-2xl mb-2">Envie seus dados</h4>
-                    <p class="text-gray-400">Após confirmação, iniciamos o serviço.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- DIFERENCIAIS -->
-    <section class="py-24">
-        <div class="max-w-screen-2xl mx-auto px-8">
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="glass border border-white/10 rounded-3xl p-8 card-hover">
-                    <div class="text-5xl mb-6">⚡</div>
-                    <h4 class="font-semibold text-2xl mb-2">Atendimento Rápido</h4>
-                    <p class="text-gray-400">Entrega em até 48 horas após confirmação.</p>
-                </div>
-                <div class="glass border border-white/10 rounded-3xl p-8 card-hover">
-                    <div class="text-5xl mb-6">🔒</div>
-                    <h4 class="font-semibold text-2xl mb-2">100% Seguro</h4>
-                    <p class="text-gray-400">Seus dados nunca são compartilhados.</p>
-                </div>
-                <div class="glass border border-white/10 rounded-3xl p-8 card-hover">
-                    <div class="text-5xl mb-6">📚</div>
-                    <h4 class="font-semibold text-2xl mb-2">Múltiplas Plataformas</h4>
-                    <p class="text-gray-400">Suporte completo para as principais escolas.</p>
-                </div>
-                <div class="glass border border-white/10 rounded-3xl p-8 card-hover">
-                    <div class="text-5xl mb-6">💜</div>
-                    <h4 class="font-semibold text-2xl mb-2">Personalizado</h4>
-                    <p class="text-gray-400">Acompanhamento humano + automação.</p>
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-3xl mb-6">3</div>
+                    <h4 class="font-semibold text-xl">Envie comprovante</h4>
+                    <p class="text-gray-400 mt-3">No Discord e receba seu serviço.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-black border-t border-white/10 py-16">
-        <div class="max-w-screen-2xl mx-auto px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-y-8">
-                <div class="flex items-center gap-x-3">
-                    <div class="w-8 h-8 bg-gradient-to-br from-purple-600 to-violet-500 rounded-2xl flex items-center justify-center text-2xl">🐰</div>
-                    <span class="heading-font text-2xl font-semibold">Bunny Tasks</span>
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center gap-x-3 mb-8 md:mb-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-2xl flex items-center justify-center">
+                        <i data-lucide="rabbit" class="w-5 h-5"></i>
+                    </div>
+                    <span class="heading-font text-2xl">Bunny Tasks</span>
                 </div>
                 
-                <div class="text-gray-400 text-sm flex flex-wrap gap-x-8 justify-center">
-                    <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
-                    <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
-                    <a href="#" class="hover:text-white transition-colors">Contato</a>
-                </div>
-                
-                <div class="flex gap-x-6 text-xl">
-                    <i class="fab fa-instagram hover:text-purple-400 cursor-pointer transition-colors"></i>
-                    <i class="fab fa-whatsapp hover:text-purple-400 cursor-pointer transition-colors"></i>
+                <div class="flex flex-wrap justify-center gap-x-8 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white">Privacidade</a>
+                    <a href="#" class="hover:text-white">Termos</a>
+                    <a href="https://discord.gg/M58ECDzY" target="_blank" class="hover:text-white flex items-center gap-x-1">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Discord
+                    </a>
                 </div>
             </div>
-            <div class="text-center text-gray-500 text-xs mt-12">
-                © 2026 Bunny Tasks. Todos os direitos reservados.
+            <div class="text-center text-xs text-gray-500 mt-12">
+                © 2026 Bunny Tasks. Feito com precisão.
             </div>
         </div>
     </footer>
 
-    <!-- PAYMENT MODAL -->
-    <div id="payment-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-[100] flex items-center justify-center">
-        <div class="max-w-lg w-full mx-4 bg-[#0F0F0F] border border-white/10 rounded-3xl overflow-hidden">
-            <!-- Modal Header -->
-            <div class="px-8 pt-8 pb-4 border-b border-white/10 flex justify-between items-center">
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-[200] items-center justify-center">
+        <div class="bg-[#111] border border-white/10 rounded-3xl w-full max-w-md p-8">
+            <div class="flex justify-between mb-8">
+                <h3 class="text-2xl font-semibold">Entrar na conta</h3>
+                <button onclick="hideLoginModal()" class="text-3xl leading-none text-gray-400">×</button>
+            </div>
+            
+            <div class="space-y-6">
                 <div>
-                    <h3 id="modal-plan-name" class="heading-font text-3xl font-semibold">Plano Intermediário</h3>
-                    <p id="modal-plan-price" class="text-4xl font-bold text-purple-400">R$25,00</p>
+                    <label class="block text-sm text-gray-400 mb-2">Email ou usuário</label>
+                    <input id="login-email" type="text" value="demo@exemplo.com" 
+                           class="w-full bg-white/5 border border-white/20 focus:border-purple-400 rounded-2xl px-5 py-4 outline-none">
                 </div>
-                <button onclick="hidePaymentModal()" class="text-3xl text-gray-400 hover:text-white">×</button>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Senha</label>
+                    <input id="login-pass" type="password" value="demo123" 
+                           class="w-full bg-white/5 border border-white/20 focus:border-purple-400 rounded-2xl px-5 py-4 outline-none">
+                </div>
+                
+                <button onclick="performLogin()" 
+                        class="w-full py-5 bg-white text-black rounded-2xl font-semibold">Entrar</button>
+                
+                <div class="text-center text-xs text-gray-400">
+                    Demonstração • Senha: demo123
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="payment-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-[200] items-center justify-center">
+        <div class="bg-[#111] border border-white/10 rounded-3xl w-full max-w-md overflow-hidden">
+            <div class="p-8 border-b border-white/10">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 id="modal-plan" class="heading-font text-3xl font-semibold">Intermediário</h3>
+                        <p id="modal-price" class="text-5xl font-bold text-purple-400 mt-1">R$ 25</p>
+                    </div>
+                    <button onclick="hidePaymentModal()" class="text-4xl text-gray-400 hover:text-white">×</button>
+                </div>
             </div>
             
             <div class="p-8">
-                <!-- Timer -->
-                <div class="bg-black/50 rounded-2xl p-6 mb-8">
-                    <div class="flex justify-between text-sm mb-3">
-                        <span class="text-gray-400">Tempo restante para pagamento</span>
-                        <span id="timer" class="font-mono text-3xl font-semibold timer text-white">10:00</span>
-                    </div>
-                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-400 to-violet-500 w-full transition-all"></div>
-                    </div>
-                    <p class="text-center text-xs text-gray-400 mt-4">Você possui 10 minutos para concluir o pagamento</p>
-                </div>
-                
-                <!-- PIX -->
                 <div class="mb-8">
-                    <div class="text-sm font-medium mb-3 flex items-center gap-x-2">
-                        <i class="fas fa-qrcode"></i>
-                        <span>Chave PIX</span>
+                    <div class="flex items-center justify-between text-sm mb-3">
+                        <span class="text-gray-400">Tempo restante</span>
+                        <span id="timer-display" class="font-mono text-3xl font-bold">10:00</span>
                     </div>
-                    <div class="flex gap-3">
-                        <div id="pix-key" 
-                             class="flex-1 bg-black border border-white/20 rounded-2xl px-5 py-4 font-mono text-sm break-all cursor-pointer hover:bg-white/5 transition-colors"
-                             onclick="copyPixKey()">
-                            43f97279-f3ea-4c5d-aa23-fe260c7f603e
-                        </div>
-                        <button onclick="copyPixKey()" 
-                                class="px-7 bg-white/10 hover:bg-white/20 transition-colors rounded-2xl font-medium text-sm">
-                            COPIAR
-                        </button>
+                    <div class="h-1.5 bg-white/10 rounded-full">
+                        <div id="timer-progress" class="h-1.5 bg-purple-500 rounded-full w-full transition-all duration-1000"></div>
                     </div>
                 </div>
                 
-                <!-- QR Code Placeholder -->
-                <div class="border border-dashed border-white/30 rounded-3xl h-52 flex flex-col items-center justify-center mb-8">
-                    <div class="text-6xl mb-3 opacity-40">📱</div>
-                    <p class="text-gray-400 text-sm">QR Code PIX</p>
-                    <p class="text-[10px] text-gray-500 mt-1">(será gerado automaticamente)</p>
+                <div class="bg-zinc-950 border border-white/10 rounded-2xl p-6 mb-8">
+                    <div class="text-xs uppercase tracking-widest mb-2 text-gray-400">Chave PIX</div>
+                    <div onclick="copyPix()" class="font-mono text-sm bg-black p-4 rounded-xl cursor-pointer hover:bg-zinc-900 break-all select-all">
+                        43f97279-f3ea-4c5d-aa23-fe260c7f603e
+                    </div>
                 </div>
                 
-                <div class="grid grid-cols-2 gap-4">
-                    <button onclick="confirmPayment()" 
-                            id="confirm-btn"
-                            class="py-6 bg-emerald-500 hover:bg-emerald-600 transition-colors rounded-3xl font-semibold text-lg">
-                        Já realizei o pagamento
-                    </button>
-                    <button onclick="hidePaymentModal()" 
-                            class="py-6 bg-transparent border border-white/30 hover:bg-white/5 transition-colors rounded-3xl font-medium">
-                        Cancelar
-                    </button>
+                <div class="flex justify-center mb-8">
+                    <div id="qr-placeholder" class="w-48 h-48 bg-white p-3 rounded-2xl flex items-center justify-center text-black text-[10px] font-mono border-2 border-dashed">
+                        QR CODE PIX
+                    </div>
                 </div>
-            </div>
-            
-            <div id="expired-message" class="hidden px-8 py-6 bg-red-900/30 border-t border-red-500/30 text-center">
-                <p class="text-red-400 font-medium">Pagamento expirado</p>
-                <button onclick="resetTimer()" 
-                        class="mt-4 px-8 py-3 text-sm border border-red-400 text-red-400 hover:bg-red-900/30 rounded-2xl">
-                    Gerar novo pagamento
+                
+                <button onclick="confirmPayment()" 
+                        class="w-full py-6 bg-emerald-500 hover:bg-emerald-600 rounded-3xl text-lg font-semibold">
+                    Já paguei • Enviar comprovante
                 </button>
             </div>
         </div>
     </div>
 
     <script>
-        // Tailwind script already included via CDN
-        function initializeTailwind() {
-            // Already configured via classes
+        // Initialize Lucide icons
+        function initIcons() {
+            lucide.createIcons();
         }
         
-        let currentTimerInterval = null;
-        let timeLeft = 600; // 10 minutes in seconds
+        let timerInterval = null;
         
         function startTimer() {
-            if (currentTimerInterval) clearInterval(currentTimerInterval);
+            let time = 600;
+            const timerEl = document.getElementById('timer-display');
+            const progressEl = document.getElementById('timer-progress');
             
-            timeLeft = 600;
-            updateTimerDisplay();
+            if (timerInterval) clearInterval(timerInterval);
             
-            currentTimerInterval = setInterval(() => {
-                timeLeft--;
-                updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                time--;
+                const min = Math.floor(time / 60);
+                const sec = time % 60;
+                timerEl.textContent = `${min}:${sec < 10 ? '0' : ''}${sec}`;
                 
-                if (timeLeft <= 0) {
-                    clearInterval(currentTimerInterval);
-                    showExpired();
+                const percent = (time / 600) * 100;
+                progressEl.style.width = `${percent}%`;
+                
+                if (time <= 0) {
+                    clearInterval(timerInterval);
+                    alert("⏰ Tempo esgotado. Gere um novo pedido.");
                 }
             }, 1000);
         }
         
-        function updateTimerDisplay() {
-            const minutes = Math.floor(timeLeft / 60);
-            const seconds = timeLeft % 60;
-            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            document.getElementById('timer').textContent = display;
-            
-            // Progress
-            const progress = (timeLeft / 600) * 100;
-            document.getElementById('progress-bar').style.width = `${progress}%`;
-        }
-        
-        function showExpired() {
-            document.getElementById('expired-message').classList.remove('hidden');
-            document.getElementById('confirm-btn').disabled = true;
-            document.getElementById('confirm-btn').classList.add('opacity-50');
-        }
-        
-        function resetTimer() {
-            document.getElementById('expired-message').classList.add('hidden');
-            document.getElementById('confirm-btn').disabled = false;
-            document.getElementById('confirm-btn').classList.remove('opacity-50');
-            startTimer();
-        }
-        
         function showPaymentModal(planIndex) {
+            const plans = [
+                {name: "Básico", price: "R$ 15"},
+                {name: "Intermediário", price: "R$ 25"},
+                {name: "Completo", price: "R$ 35"}
+            ];
+            
             const modal = document.getElementById('payment-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             
-            const planNames = ["Básico", "Intermediário", "Completo"];
-            const planPrices = ["R$15,00", "R$25,00", "R$35,00"];
-            
             if (planIndex !== null) {
-                document.getElementById('modal-plan-name').textContent = planNames[planIndex];
-                document.getElementById('modal-plan-price').textContent = planPrices[planIndex];
+                document.getElementById('modal-plan').textContent = plans[planIndex].name;
+                document.getElementById('modal-price').textContent = plans[planIndex].price;
             }
             
             startTimer();
@@ -558,64 +419,59 @@
             const modal = document.getElementById('payment-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            if (currentTimerInterval) clearInterval(currentTimerInterval);
+            if (timerInterval) clearInterval(timerInterval);
         }
         
-        function copyPixKey() {
-            const key = "43f97279-f3ea-4c5d-aa23-fe260c7f603e";
-            navigator.clipboard.writeText(key).then(() => {
-                const original = event.currentTarget.textContent;
-                event.currentTarget.textContent = "COPIADO ✓";
-                setTimeout(() => {
-                    event.currentTarget.textContent = original;
-                }, 2000);
-            });
+        function copyPix() {
+            navigator.clipboard.writeText("43f97279-f3ea-4c5d-aa23-fe260c7f603e");
+            alert("✅ Chave PIX copiada!");
         }
         
         function confirmPayment() {
-            const btn = document.getElementById('confirm-btn');
-            const originalText = btn.textContent;
-            
-            btn.innerHTML = `
-                <span class="inline-block animate-spin mr-2">⟳</span>
-                Confirmando...
-            `;
-            
+            hidePaymentModal();
             setTimeout(() => {
-                alert("✅ Pagamento confirmado! Obrigado por escolher a Bunny Tasks. Em breve entraremos em contato.");
-                hidePaymentModal();
-            }, 1800);
+                alert(`✅ Pagamento registrado!\n\nEnvie o comprovante no nosso Discord:\nhttps://discord.gg/M58ECDzY\n\nObrigado por escolher a Bunny Tasks!`);
+            }, 300);
         }
         
-        function navigateToSection(sectionId) {
-            document.getElementById(sectionId).scrollIntoView({
-                behavior: 'smooth'
-            });
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
         }
         
-        // Keyboard ESC support
-        document.addEventListener('keydown', function(e) {
+        function hideLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        function performLogin() {
+            const email = document.getElementById('login-email').value;
+            if (email) {
+                hideLoginModal();
+                setTimeout(() => {
+                    alert("✅ Login realizado com sucesso! (Modo demonstração)");
+                }, 400);
+            }
+        }
+        
+        // Close modals with ESC
+        document.addEventListener('keydown', (e) => {
             if (e.key === "Escape") {
-                const modal = document.getElementById('payment-modal');
-                if (!modal.classList.contains('hidden')) {
-                    hidePaymentModal();
-                }
-            }
-        });
-        
-        // Close modal when clicking outside content
-        document.getElementById('payment-modal').addEventListener('click', function(e) {
-            if (e.target === this) {
+                hideLoginModal();
                 hidePaymentModal();
             }
         });
         
-        // Initialize everything
-        window.onload = function() {
-            initializeTailwind();
+        // Initialize
+        window.onload = () => {
+            initIcons();
             
-            // Make all buttons have nice hover effects already handled by Tailwind
-            console.log('%cBunny Tasks site carregado com sucesso 🐰', 'color:#7C3AED; font-family:monospace');
+            // Demo hero image (replace with real base64 if needed)
+            const heroImg = document.getElementById('hero-image');
+            heroImg.src = "https://catbox.moe/pictures/qts/1458701216283.png"; // Kawaii style placeholder
+            
+            console.log("%cBunny Tasks carregado com sucesso 🐰", "color:#a855f7; font-weight:bold");
         };
     </script>
 </body>
