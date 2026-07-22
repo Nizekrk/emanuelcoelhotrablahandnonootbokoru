@@ -1,478 +1,525 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bunny Tasks • Automação Educacional</title>
+    <title>Bunny Tasks - Tarefas com Rapidez e SeguranÃ§a</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0D0D0D',
+                        primary: '#7C3AED',
+                        'primary-hover': '#6D28D9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px #7C3AED40' },
+                            '100%': { boxShadow: '0 0 25px #7C3AED' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap');
-        
-        :root {
-            --purple: #7C3AED;
-        }
-        
-        .tail-container {
-            font-family: 'Inter', system_ui, sans-serif;
-        }
-        
-        .heading-font {
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .hero-bg {
-            background: linear-gradient(135deg, #0D0D0D 0%, #1F1728 100%);
-        }
-
-        .glass {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(16px);
-        }
-
-        .card-hover {
-            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-        }
-
-        .purple-glow {
-            box-shadow: 0 0 20px -5px rgb(124 58 237);
-        }
-
-        .nav-link {
-            position: relative;
-        }
-        
-        .nav-link:after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -2px;
-            left: 0;
-            background-color: #7C3AED;
-            transition: width 0.3s ease;
-        }
-        
-        .nav-link:hover:after {
-            width: 100%;
-        }
-
-        .anime-hero {
-            filter: drop-shadow(0 25px 25px rgb(124 58 237 / 0.3));
-        }
+        body { background-color: #0D0D0D; color: #FFFFFF; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .glass-card { background: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .text-glow { text-shadow: 0 0 20px rgba(124, 58, 237, 0.6); }
+        .bg-grid { background-size: 40px 40px; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0D0D0D; }
+        ::-webkit-scrollbar-thumb { background: #7C3AED; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6D28D9; }
+        .btn-glow { box-shadow: 0 0 20px rgba(124, 58, 237, 0.4); transition: all 0.3s ease; }
+        .btn-glow:hover { box-shadow: 0 0 30px rgba(124, 58, 237, 0.7); transform: translateY(-2px); }
+        .gradient-text { background: linear-gradient(to right, #ffffff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     </style>
 </head>
-<body class="tail-container bg-[#0D0D0D] text-white">
-    <!-- HEADER -->
-    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#0D0D0D]/90 backdrop-blur-md">
-        <div class="max-w-screen-2xl mx-auto px-6 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-x-3">
-                <div class="w-9 h-9 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl flex items-center justify-center">
-                    <i data-lucide="rabbit" class="w-5 h-5"></i>
-                </div>
-                <span class="heading-font text-2xl font-semibold tracking-tight">Bunny Tasks</span>
-            </div>
+<body class="bg-grid">
+    <div id="root"></div>
 
-            <nav class="hidden md:flex items-center gap-x-8 text-sm font-medium">
-                <a href="#hero" class="nav-link text-gray-300 hover:text-white">Início</a>
-                <a href="#plataformas" class="nav-link text-gray-300 hover:text-white">Plataformas</a>
-                <a href="#planos" class="nav-link text-gray-300 hover:text-white">Planos</a>
-                <a href="#como-funciona" class="nav-link text-gray-300 hover:text-white">Como Funciona</a>
-            </nav>
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion, AnimatePresence } = window.Motion;
 
-            <div class="flex items-center gap-x-3">
-                <button onclick="showLoginModal()" 
-                        class="px-5 py-2 text-sm font-medium rounded-2xl border border-white/20 hover:border-white/40 transition-colors">
-                    Entrar
-                </button>
-                <button onclick="showPaymentModal(null)" 
-                        class="px-6 py-2.5 bg-[#7C3AED] hover:bg-violet-600 rounded-2xl font-semibold flex items-center gap-x-2 transition-all purple-glow">
-                    <span>Começar</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+        const ANIME_GIRL_BASE64 = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNDAwIDUwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzJBMUI0RCIgcng9IjIwIi8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMjAwIiByPSIyMCIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyMDAiIHI9IjIwIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik0xODAsMjUwIFEyMDAsMjgwIDIyMCwyNTAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PHRleHQgeD0iMjAwIiB5PSIzNTAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFuaW1lIEdpcmwgUGxhY2Vob2xkZXI8L3RleHQ+PC9zdmc+";
+        const PIX_KEY = "43f97279-f3ea-4c5d-aa23-fe260c7f603e";
+        const DISCORD_LINK = "https://discord.gg/M58ECDzY";
 
-    <!-- HERO -->
-    <section id="hero" class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
-        <div class="max-w-screen-2xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
-            <div class="md:col-span-7">
-                <div class="max-w-xl">
-                    <div class="inline-flex items-center rounded-full bg-white/5 px-4 py-1.5 text-sm mb-6">
-                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse mr-2"></div>
-                        Entrega rápida • PIX instantâneo
-                    </div>
-                    
-                    <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
-                        Suas tarefas concluídas.<br>
-                        Seu tempo preservado.
-                    </h1>
-                    
-                    <p class="text-xl text-gray-400 mb-10">
-                        Automatização profissional para Wayground, Inglês Paraná, Plurall, Khan Academy e mais.
-                    </p>
-                    
-                    <div class="flex gap-4">
-                        <button onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})" 
-                                class="flex-1 md:flex-none px-8 py-5 bg-white text-black rounded-3xl font-semibold text-lg hover:scale-105 transition-transform">
-                            Ver Planos
-                        </button>
-                        <button onclick="showPaymentModal(null)" 
-                                class="flex-1 md:flex-none px-8 py-5 border border-white/30 rounded-3xl font-medium text-lg hover:bg-white/5 transition-colors">
-                            Comprar Agora
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Hero Image -->
-            <div class="md:col-span-5 relative">
-                <img id="hero-image" 
-                     src="https://picsum.photos/id/1015/800/900" 
-                     alt="Estudante anime" 
-                     class="anime-hero w-full max-w-md mx-auto rounded-[3rem] shadow-2xl border border-white/10">
-            </div>
-        </div>
-        
-        <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
-            <div class="text-xs tracking-widest text-gray-400 mb-2">ROLE PARA EXPLORAR</div>
-            <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce"></i>
-        </div>
-    </section>
-
-    <!-- PLATAFORMAS -->
-    <section id="plataformas" class="py-24">
-        <div class="max-w-screen-2xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <span class="text-purple-400 text-sm font-medium tracking-widest">PLATAFORMAS SUPORTADAS</span>
-                <h2 class="heading-font text-5xl font-semibold mt-3">Trabalhamos com as melhores</h2>
-            </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
-                    <div class="text-5xl mb-6">📘</div>
-                    <h3 class="font-semibold">Wayground</h3>
-                </div>
-                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
-                    <div class="text-5xl mb-6">🇧🇷</div>
-                    <h3 class="font-semibold">Inglês Paraná</h3>
-                </div>
-                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
-                    <div class="text-5xl mb-6">📖</div>
-                    <h3 class="font-semibold">Plurall</h3>
-                </div>
-                <div class="glass border border-white/10 rounded-3xl p-8 text-center card-hover">
-                    <div class="text-5xl mb-6">📊</div>
-                    <h3 class="font-semibold">Khan Academy</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PLANOS -->
-    <section id="planos" class="py-24 bg-black">
-        <div class="max-w-screen-2xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="heading-font text-5xl font-semibold">Planos Simples e Transparentes</h2>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <!-- Básico -->
-                <div class="glass border border-white/10 rounded-3xl p-8 flex flex-col card-hover">
-                    <div class="flex justify-between">
-                        <div class="text-4xl">🌱</div>
-                        <div class="text-right">
-                            <div class="text-4xl font-bold">R$15</div>
-                            <div class="text-xs text-gray-400">PIX único</div>
-                        </div>
-                    </div>
-                    <h3 class="heading-font text-3xl font-semibold mt-8">Básico</h3>
-                    <ul class="mt-8 space-y-4 flex-1">
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 1 Plataforma</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 1 Level</li>
-                    </ul>
-                    <button onclick="showPaymentModal(0)" class="mt-10 w-full py-4 rounded-2xl border border-white/30 hover:bg-white/5 font-medium">Selecionar</button>
-                </div>
-                
-                <!-- Intermediário -->
-                <div class="glass border-2 border-[#7C3AED] rounded-3xl p-8 flex flex-col card-hover relative">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#7C3AED] px-6 py-1 text-xs font-bold rounded-full">MAIS POPULAR</div>
-                    <div class="flex justify-between">
-                        <div class="text-4xl">⭐</div>
-                        <div class="text-right">
-                            <div class="text-4xl font-bold">R$25</div>
-                            <div class="text-xs text-gray-400">PIX único</div>
-                        </div>
-                    </div>
-                    <h3 class="heading-font text-3xl font-semibold mt-8">Intermediário</h3>
-                    <ul class="mt-8 space-y-4 flex-1">
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 2 Plataformas</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 2 Levels</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> Suporte prioritário</li>
-                    </ul>
-                    <button onclick="showPaymentModal(1)" class="mt-10 w-full py-4 bg-[#7C3AED] hover:bg-violet-700 rounded-2xl font-semibold">Selecionar</button>
-                </div>
-                
-                <!-- Completo -->
-                <div class="glass border border-white/10 rounded-3xl p-8 flex flex-col card-hover">
-                    <div class="flex justify-between">
-                        <div class="text-4xl">👑</div>
-                        <div class="text-right">
-                            <div class="text-4xl font-bold">R$35</div>
-                            <div class="text-xs text-gray-400">PIX único</div>
-                        </div>
-                    </div>
-                    <h3 class="heading-font text-3xl font-semibold mt-8">Completo</h3>
-                    <ul class="mt-8 space-y-4 flex-1">
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> Todas plataformas</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> 3 Levels</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i> Suporte VIP</li>
-                    </ul>
-                    <button onclick="showPaymentModal(2)" class="mt-10 w-full py-4 rounded-2xl border border-white/30 hover:bg-white/5 font-medium">Selecionar</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- COMO FUNCIONA -->
-    <section id="como-funciona" class="py-24 bg-black">
-        <div class="max-w-screen-2xl mx-auto px-6">
-            <div class="grid md:grid-cols-3 gap-10">
-                <div class="text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-3xl mb-6">1</div>
-                    <h4 class="font-semibold text-xl">Escolha o plano</h4>
-                    <p class="text-gray-400 mt-3">Selecione o que melhor atende sua necessidade.</p>
-                </div>
-                <div class="text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-3xl mb-6">2</div>
-                    <h4 class="font-semibold text-xl">Pague via PIX</h4>
-                    <p class="text-gray-400 mt-3">Pagamento instantâneo e seguro.</p>
-                </div>
-                <div class="text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-3xl mb-6">3</div>
-                    <h4 class="font-semibold text-xl">Envie comprovante</h4>
-                    <p class="text-gray-400 mt-3">No Discord e receba seu serviço.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-black py-16 border-t border-white/10">
-        <div class="max-w-screen-2xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="flex items-center gap-x-3 mb-8 md:mb-0">
-                    <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-2xl flex items-center justify-center">
-                        <i data-lucide="rabbit" class="w-5 h-5"></i>
-                    </div>
-                    <span class="heading-font text-2xl">Bunny Tasks</span>
-                </div>
-                
-                <div class="flex flex-wrap justify-center gap-x-8 text-sm text-gray-400">
-                    <a href="#" class="hover:text-white">Privacidade</a>
-                    <a href="#" class="hover:text-white">Termos</a>
-                    <a href="https://discord.gg/M58ECDzY" target="_blank" class="hover:text-white flex items-center gap-x-1">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        Discord
-                    </a>
-                </div>
-            </div>
-            <div class="text-center text-xs text-gray-500 mt-12">
-                © 2026 Bunny Tasks. Feito com precisão.
-            </div>
-        </div>
-    </footer>
-
-    <!-- LOGIN MODAL -->
-    <div id="login-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-[200] items-center justify-center">
-        <div class="bg-[#111] border border-white/10 rounded-3xl w-full max-w-md p-8">
-            <div class="flex justify-between mb-8">
-                <h3 class="text-2xl font-semibold">Entrar na conta</h3>
-                <button onclick="hideLoginModal()" class="text-3xl leading-none text-gray-400">×</button>
-            </div>
-            
-            <div class="space-y-6">
-                <div>
-                    <label class="block text-sm text-gray-400 mb-2">Email ou usuário</label>
-                    <input id="login-email" type="text" value="demo@exemplo.com" 
-                           class="w-full bg-white/5 border border-white/20 focus:border-purple-400 rounded-2xl px-5 py-4 outline-none">
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-400 mb-2">Senha</label>
-                    <input id="login-pass" type="password" value="demo123" 
-                           class="w-full bg-white/5 border border-white/20 focus:border-purple-400 rounded-2xl px-5 py-4 outline-none">
-                </div>
-                
-                <button onclick="performLogin()" 
-                        class="w-full py-5 bg-white text-black rounded-2xl font-semibold">Entrar</button>
-                
-                <div class="text-center text-xs text-gray-400">
-                    Demonstração • Senha: demo123
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PAYMENT MODAL -->
-    <div id="payment-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-[200] items-center justify-center">
-        <div class="bg-[#111] border border-white/10 rounded-3xl w-full max-w-md overflow-hidden">
-            <div class="p-8 border-b border-white/10">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <h3 id="modal-plan" class="heading-font text-3xl font-semibold">Intermediário</h3>
-                        <p id="modal-price" class="text-5xl font-bold text-purple-400 mt-1">R$ 25</p>
-                    </div>
-                    <button onclick="hidePaymentModal()" class="text-4xl text-gray-400 hover:text-white">×</button>
-                </div>
-            </div>
-            
-            <div class="p-8">
-                <div class="mb-8">
-                    <div class="flex items-center justify-between text-sm mb-3">
-                        <span class="text-gray-400">Tempo restante</span>
-                        <span id="timer-display" class="font-mono text-3xl font-bold">10:00</span>
-                    </div>
-                    <div class="h-1.5 bg-white/10 rounded-full">
-                        <div id="timer-progress" class="h-1.5 bg-purple-500 rounded-full w-full transition-all duration-1000"></div>
-                    </div>
-                </div>
-                
-                <div class="bg-zinc-950 border border-white/10 rounded-2xl p-6 mb-8">
-                    <div class="text-xs uppercase tracking-widest mb-2 text-gray-400">Chave PIX</div>
-                    <div onclick="copyPix()" class="font-mono text-sm bg-black p-4 rounded-xl cursor-pointer hover:bg-zinc-900 break-all select-all">
-                        43f97279-f3ea-4c5d-aa23-fe260c7f603e
-                    </div>
-                </div>
-                
-                <div class="flex justify-center mb-8">
-                    <div id="qr-placeholder" class="w-48 h-48 bg-white p-3 rounded-2xl flex items-center justify-center text-black text-[10px] font-mono border-2 border-dashed">
-                        QR CODE PIX
-                    </div>
-                </div>
-                
-                <button onclick="confirmPayment()" 
-                        class="w-full py-6 bg-emerald-500 hover:bg-emerald-600 rounded-3xl text-lg font-semibold">
-                    Já paguei • Enviar comprovante
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Initialize Lucide icons
-        function initIcons() {
-            lucide.createIcons();
-        }
-        
-        let timerInterval = null;
-        
-        function startTimer() {
-            let time = 600;
-            const timerEl = document.getElementById('timer-display');
-            const progressEl = document.getElementById('timer-progress');
-            
-            if (timerInterval) clearInterval(timerInterval);
-            
-            timerInterval = setInterval(() => {
-                time--;
-                const min = Math.floor(time / 60);
-                const sec = time % 60;
-                timerEl.textContent = `${min}:${sec < 10 ? '0' : ''}${sec}`;
-                
-                const percent = (time / 600) * 100;
-                progressEl.style.width = `${percent}%`;
-                
-                if (time <= 0) {
-                    clearInterval(timerInterval);
-                    alert("⏰ Tempo esgotado. Gere um novo pedido.");
+        // --- ICON COMPONENT ---
+        const Icon = ({ name, size = 24, className = '', color = 'currentColor', strokeWidth = 2 }) => {
+            const ref = useRef(null);
+            useEffect(() => {
+                if (ref.current) {
+                    ref.current.innerHTML = '';
+                    const iconName = Object.keys(lucide.icons).find(k => k.toLowerCase() === name.toLowerCase());
+                    const iconData = lucide.icons[iconName];
+                    if (iconData) {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        Object.entries(iconData[1]).forEach(([k, v]) => svg.setAttribute(k, v));
+                        svg.setAttribute('class', className);
+                        svg.setAttribute('width', size);
+                        svg.setAttribute('height', size);
+                        svg.setAttribute('stroke', color);
+                        svg.setAttribute('stroke-width', strokeWidth);
+                        svg.setAttribute('fill', 'none');
+                        svg.setAttribute('stroke-linecap', 'round');
+                        svg.setAttribute('stroke-linejoin', 'round');
+                        iconData[2].forEach(child => {
+                            const el = document.createElementNS('http://www.w3.org/2000/svg', child[0]);
+                            Object.entries(child[1]).forEach(([k, v]) => el.setAttribute(k, v));
+                            svg.appendChild(el);
+                        });
+                        ref.current.appendChild(svg);
+                    }
                 }
-            }, 1000);
-        }
-        
-        function showPaymentModal(planIndex) {
-            const plans = [
-                {name: "Básico", price: "R$ 15"},
-                {name: "Intermediário", price: "R$ 25"},
-                {name: "Completo", price: "R$ 35"}
-            ];
-            
-            const modal = document.getElementById('payment-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            
-            if (planIndex !== null) {
-                document.getElementById('modal-plan').textContent = plans[planIndex].name;
-                document.getElementById('modal-price').textContent = plans[planIndex].price;
-            }
-            
-            startTimer();
-        }
-        
-        function hidePaymentModal() {
-            const modal = document.getElementById('payment-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            if (timerInterval) clearInterval(timerInterval);
-        }
-        
-        function copyPix() {
-            navigator.clipboard.writeText("43f97279-f3ea-4c5d-aa23-fe260c7f603e");
-            alert("✅ Chave PIX copiada!");
-        }
-        
-        function confirmPayment() {
-            hidePaymentModal();
-            setTimeout(() => {
-                alert(`✅ Pagamento registrado!\n\nEnvie o comprovante no nosso Discord:\nhttps://discord.gg/M58ECDzY\n\nObrigado por escolher a Bunny Tasks!`);
-            }, 300);
-        }
-        
-        function showLoginModal() {
-            document.getElementById('login-modal').classList.remove('hidden');
-            document.getElementById('login-modal').classList.add('flex');
-        }
-        
-        function hideLoginModal() {
-            const modal = document.getElementById('login-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        
-        function performLogin() {
-            const email = document.getElementById('login-email').value;
-            if (email) {
-                hideLoginModal();
-                setTimeout(() => {
-                    alert("✅ Login realizado com sucesso! (Modo demonstração)");
-                }, 400);
-            }
-        }
-        
-        // Close modals with ESC
-        document.addEventListener('keydown', (e) => {
-            if (e.key === "Escape") {
-                hideLoginModal();
-                hidePaymentModal();
-            }
-        });
-        
-        // Initialize
-        window.onload = () => {
-            initIcons();
-            
-            // Demo hero image (replace with real base64 if needed)
-            const heroImg = document.getElementById('hero-image');
-            heroImg.src = "https://catbox.moe/pictures/qts/1458701216283.png"; // Kawaii style placeholder
-            
-            console.log("%cBunny Tasks carregado com sucesso 🐰", "color:#a855f7; font-weight:bold");
+            }, [name, size, className, color, strokeWidth]);
+            return <span ref={ref} className={`inline-flex items-center justify-center ${className}`} />;
         };
+
+        const plansData = [
+            { id: 'basic', name: 'Plano BÃ¡sico', price: '15,00', icon: 'Rabbit', features: ['1 plataforma', '1 level do InglÃªs ParanÃ¡'] },
+            { id: 'intermediate', name: 'Plano IntermediÃ¡rio', price: '25,00', icon: 'Star', popular: true, features: ['2 plataformas', '2 levels do InglÃªs ParanÃ¡'] },
+            { id: 'complete', name: 'Plano Completo', price: '35,00', icon: 'Crown', features: ['Wayground', 'InglÃªs ParanÃ¡', 'Plurall', 'Khan Academy', '3 levels do InglÃªs ParanÃ¡'] }
+        ];
+
+        // --- COMPONENTS ---
+        
+        function Header({ setView }) {
+            const [isScrolled, setIsScrolled] = useState(false);
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => setIsScrolled(window.scrollY > 20);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            return (
+                <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass border-b border-white/5 py-4' : 'bg-transparent py-6'}`}>
+                    <div className="container mx-auto px-6 flex items-center justify-between">
+                        <div className="flex items-center gap-3 cursor-pointer group" onClick={() => setView('home')}>
+                            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center group-hover:scale-105 transition-transform btn-glow">
+                                <Icon name="Rabbit" size={24} color="#FFF" />
+                            </div>
+                            <span className="font-bold text-xl tracking-tight">Bunny Tasks</span>
+                        </div>
+
+                        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                            <a href="#planos" onClick={(e) => { e.preventDefault(); setView('home'); setTimeout(() => document.getElementById('planos').scrollIntoView(), 100) }} className="hover:text-primary transition-colors">Planos</a>
+                            <a href="#como-funciona" onClick={(e) => { e.preventDefault(); setView('home'); setTimeout(() => document.getElementById('como-funciona').scrollIntoView(), 100) }} className="hover:text-primary transition-colors">Como Funciona</a>
+                            <a href="#diferenciais" onClick={(e) => { e.preventDefault(); setView('home'); setTimeout(() => document.getElementById('diferenciais').scrollIntoView(), 100) }} className="hover:text-primary transition-colors">Diferenciais</a>
+                        </nav>
+
+                        <div className="hidden md:flex items-center gap-6">
+                            <button onClick={() => setView('login')} className="text-sm font-medium hover:text-primary transition-colors flex items-center gap-2">
+                                <Icon name="LogIn" size={18} /> Entrar
+                            </button>
+                        </div>
+
+                        <button className="md:hidden text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                            <Icon name={mobileMenuOpen ? 'X' : 'Menu'} size={28} />
+                        </button>
+                    </div>
+
+                    <AnimatePresence>
+                        {mobileMenuOpen && (
+                            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="md:hidden glass border-t border-white/5 overflow-hidden absolute w-full left-0 top-full">
+                                <div className="flex flex-col px-6 py-6 gap-6">
+                                    <a href="#planos" onClick={() => { setMobileMenuOpen(false); setView('home'); }} className="text-gray-300 text-lg hover:text-primary">Planos</a>
+                                    <a href="#como-funciona" onClick={() => { setMobileMenuOpen(false); setView('home'); }} className="text-gray-300 text-lg hover:text-primary">Como Funciona</a>
+                                    <a href="#diferenciais" onClick={() => { setMobileMenuOpen(false); setView('home'); }} className="text-gray-300 text-lg hover:text-primary">Diferenciais</a>
+                                    <hr className="border-white/5" />
+                                    <button onClick={() => { setView('login'); setMobileMenuOpen(false); }} className="flex items-center gap-2 text-primary font-medium text-lg">
+                                        <Icon name="LogIn" size={20} /> Entrar na conta
+                                    </button>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </header>
+            );
+        }
+
+        function Hero({ setView }) {
+            return (
+                <section className="pt-32 pb-20 md:pt-48 md:pb-32 px-6 container mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+                    <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="flex-1 text-center md:text-left">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-primary/30 text-primary text-sm font-medium mb-6">
+                            <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span>
+                            ServiÃ§o 100% online e seguro
+                        </div>
+                        <h1 className="text-5xl md:text-7xl font-extrabold leading-tight mb-6 tracking-tighter">
+                            ConcluÃ­mos suas atividades enquanto vocÃª <span className="gradient-text text-glow">economiza tempo.</span>
+                        </h1>
+                        <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto md:mx-0 leading-relaxed">
+                            Escolha um plano e deixe a Bunny Tasks cuidar das suas tarefas nas principais plataformas educacionais com excelÃªncia e rapidez.
+                        </p>
+                        <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                            <button onClick={() => document.getElementById('planos').scrollIntoView()} className="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-primary-hover text-white rounded-full font-semibold text-lg btn-glow flex items-center justify-center gap-2">
+                                Comprar Agora <Icon name="ArrowRight" size={20} />
+                            </button>
+                            <button onClick={() => document.getElementById('como-funciona').scrollIntoView()} className="w-full sm:w-auto px-8 py-4 glass hover:bg-white/5 rounded-full font-semibold text-lg transition-colors">
+                                Ver Planos
+                            </button>
+                        </div>
+                    </motion.div>
+
+                    <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.2 }} className="flex-1 relative max-w-md w-full">
+                        <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-full"></div>
+                        <img src={ANIME_GIRL_BASE64} alt="Mascote Anime" className="relative z-10 w-full h-auto rounded-3xl shadow-2xl glass-card p-2 animate-float object-cover aspect-[4/5]" style={{ objectPosition: 'center top' }} />
+                        
+                        {/* Floating Badges */}
+                        <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="absolute -top-6 -left-6 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 z-20">
+                            <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400"><Icon name="CheckCircle" size={20} /></div>
+                            <div>
+                                <p className="text-xs text-gray-400">Tarefas</p>
+                                <p className="text-sm font-bold">100% ConcluÃ­das</p>
+                            </div>
+                        </motion.div>
+                        <motion.div animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 5 }} className="absolute -bottom-6 -right-6 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 z-20">
+                            <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary"><Icon name="Clock" size={20} /></div>
+                            <div>
+                                <p className="text-xs text-gray-400">Tempo</p>
+                                <p className="text-sm font-bold">Economizado</p>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                </section>
+            );
+        }
+
+        function Platforms() {
+            const platforms = [
+                { name: 'Wayground', icon: 'Globe' },
+                { name: 'InglÃªs ParanÃ¡', icon: 'BookOpen' },
+                { name: 'Plurall', icon: 'Layers' },
+                { name: 'Khan Academy', icon: 'GraduationCap' }
+            ];
+
+            return (
+                <section className="py-20 border-y border-white/5 bg-black/50">
+                    <div className="container mx-auto px-6">
+                        <p className="text-center text-gray-400 text-sm font-semibold uppercase tracking-widest mb-10">Plataformas Suportadas</p>
+                        <div className="flex flex-wrap justify-center gap-6 md:gap-12">
+                            {platforms.map((p, i) => (
+                                <motion.div key={i} whileHover={{ y: -5, scale: 1.05 }} className="glass-card px-6 py-4 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-primary/50 transition-colors">
+                                    <Icon name={p.icon} size={28} className="text-primary" />
+                                    <span className="font-semibold text-lg">{p.name}</span>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        function Plans({ onSelect }) {
+            return (
+                <section id="planos" className="py-32 container mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl md:text-5xl font-bold mb-4">Planos que cabem no bolso</h2>
+                        <p className="text-gray-400 text-lg max-w-2xl mx-auto">Selecione o pacote perfeito para suas necessidades e deixe o trabalho duro com a gente.</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
+                        {plansData.map((plan, i) => (
+                            <motion.div key={plan.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                                className={`glass-card rounded-3xl p-8 relative flex flex-col h-full ${plan.popular ? 'border-primary shadow-[0_0_30px_rgba(124,58,237,0.15)] md:-translate-y-4 md:scale-105' : 'border-white/5'}`}>
+                                
+                                {plan.popular && (
+                                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider glow">
+                                        Mais Popular
+                                    </div>
+                                )}
+                                
+                                <div className="mb-8">
+                                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${plan.popular ? 'bg-primary text-white' : 'glass text-gray-300'}`}>
+                                        <Icon name={plan.icon} size={28} />
+                                    </div>
+                                    <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
+                                    <div className="flex items-baseline gap-1">
+                                        <span className="text-sm text-gray-400">R$</span>
+                                        <span className="text-5xl font-extrabold">{plan.price}</span>
+                                    </div>
+                                </div>
+
+                                <ul className="flex-grow space-y-4 mb-8">
+                                    {plan.features.map((feature, j) => (
+                                        <li key={j} className="flex items-center gap-3 text-gray-300">
+                                            <Icon name="CheckCircle2" size={20} className="text-primary flex-shrink-0" />
+                                            <span>{feature}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <button onClick={() => onSelect(plan)} className={`w-full py-4 rounded-xl font-bold text-lg transition-all ${plan.popular ? 'bg-primary hover:bg-primary-hover text-white btn-glow' : 'glass hover:bg-white/10'}`}>
+                                    Comprar Agora
+                                </button>
+                            </motion.div>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        function HowItWorks() {
+            const steps = [
+                { title: 'Escolha um plano', desc: 'Selecione o pacote ideal de acordo com a quantidade de plataformas que vocÃª precisa.', icon: 'MousePointerClick' },
+                { title: 'FaÃ§a o pagamento', desc: 'Realize o pagamento de forma rÃ¡pida e segura atravÃ©s do PIX.', icon: 'QrCode' },
+                { title: 'Envie seus dados', desc: 'ApÃ³s a confirmaÃ§Ã£o, envie as informaÃ§Ãµes necessÃ¡rias em nosso Discord para iniciarmos.', icon: 'Send' }
+            ];
+
+            return (
+                <section id="como-funciona" className="py-24 relative overflow-hidden">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 blur-[150px] rounded-full pointer-events-none"></div>
+                    <div className="container mx-auto px-6 relative z-10">
+                        <div className="text-center mb-20">
+                            <h2 className="text-4xl md:text-5xl font-bold mb-4">Como Funciona?</h2>
+                            <p className="text-gray-400 text-lg">TrÃªs passos simples para ter seu tempo de volta.</p>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                            {steps.map((step, i) => (
+                                <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.2 }} className="text-center relative">
+                                    {i !== steps.length - 1 && (
+                                        <div className="hidden md:block absolute top-12 left-[60%] w-[80%] h-[2px] border-t-2 border-dashed border-white/10"></div>
+                                    )}
+                                    <div className="w-24 h-24 mx-auto glass-card rounded-3xl flex items-center justify-center mb-6 relative z-10 group hover:border-primary/50 transition-colors">
+                                        <div className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm glow">{i + 1}</div>
+                                        <Icon name={step.icon} size={40} className="text-primary group-hover:scale-110 transition-transform" />
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-3">{step.title}</h3>
+                                    <p className="text-gray-400 leading-relaxed">{step.desc}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        function Differentials() {
+            const features = [
+                { title: 'Atendimento rÃ¡pido', desc: 'Suporte Ã¡gil para nÃ£o deixar vocÃª esperando.', icon: 'Zap' },
+                { title: 'SeguranÃ§a Total', desc: 'Seus dados e acessos protegidos com mÃ¡ximo sigilo.', icon: 'ShieldCheck' },
+                { title: 'Principais Plataformas', desc: 'Dominamos as ferramentas educacionais mais usadas.', icon: 'LayoutGrid' },
+                { title: 'Atendimento Personalizado', desc: 'SoluÃ§Ãµes sob medida para o seu caso especÃ­fico.', icon: 'HeartHandshake' }
+            ];
+
+            return (
+                <section id="diferenciais" className="py-24 container mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl font-bold mb-4">Nossos Diferenciais</h2>
+                    </div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {features.map((feat, i) => (
+                            <motion.div key={i} whileHover={{ y: -5 }} className="glass-card p-8 rounded-3xl hover:border-primary/30 transition-all group">
+                                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                                    <Icon name={feat.icon} size={28} className="text-primary" />
+                                </div>
+                                <h3 className="text-xl font-bold mb-3">{feat.title}</h3>
+                                <p className="text-gray-400 text-sm leading-relaxed">{feat.desc}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        function Payment({ plan, onBack }) {
+            const [timeLeft, setTimeLeft] = useState(10 * 60); // 10 minutes
+            const [copied, setCopied] = useState(false);
+            
+            useEffect(() => {
+                if (timeLeft <= 0) return;
+                const timer = setInterval(() => setTimeLeft(prev => prev - 1), 1000);
+                return () => clearInterval(timer);
+            }, [timeLeft]);
+
+            const copyPix = () => {
+                navigator.clipboard.writeText(PIX_KEY);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const progress = (timeLeft / (10 * 60)) * 100;
+            const expired = timeLeft === 0;
+            
+            // Simple QR code image generation using a public API with the PIX key
+            // In a real app with EMVCo, you'd generate the full payload string here.
+            const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(PIX_KEY)}&color=000000&bgcolor=FFFFFF`;
+
+            return (
+                <div className="min-h-[80vh] flex items-center justify-center py-20 px-6">
+                    <div className="max-w-xl w-full glass-card rounded-3xl p-8 relative overflow-hidden">
+                        <button onClick={onBack} className="absolute top-6 left-6 text-gray-400 hover:text-white transition-colors">
+                            <Icon name="ArrowLeft" size={24} />
+                        </button>
+                        
+                        <div className="text-center mt-6 mb-8">
+                            <h2 className="text-3xl font-bold mb-2">Finalizar Pedido</h2>
+                            <p className="text-primary text-xl font-semibold mb-1">{plan.name}</p>
+                            <p className="text-gray-400">Total: R$ {plan.price}</p>
+                        </div>
+
+                        {!expired ? (
+                            <div className="space-y-8">
+                                <div className="text-center">
+                                    <div className="inline-flex items-center gap-2 text-2xl font-mono font-bold mb-4">
+                                        <Icon name="Timer" size={24} className="text-primary" />
+                                        {minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}
+                                    </div>
+                                    <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                                        <div className="h-full bg-primary transition-all duration-1000 ease-linear" style={{ width: `${progress}%` }}></div>
+                                    </div>
+                                    <p className="text-sm text-gray-400 mt-3">VocÃª possui 10 minutos para concluir o pagamento.</p>
+                                </div>
+
+                                <div className="bg-white p-4 rounded-2xl w-fit mx-auto">
+                                    <img src={qrCodeUrl} alt="QR Code PIX" className="w-48 h-48 rounded-lg" />
+                                </div>
+
+                                <div className="space-y-3">
+                                    <p className="text-sm font-medium text-gray-400">Ou utilize a chave PIX:</p>
+                                    <div className="flex gap-2">
+                                        <input type="text" readOnly value={PIX_KEY} className="flex-1 bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm font-mono text-gray-300 outline-none" />
+                                        <button onClick={copyPix} className="px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors flex items-center justify-center gap-2">
+                                            <Icon name={copied ? 'Check' : 'Copy'} size={20} className={copied ? 'text-green-400' : 'text-gray-300'} />
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="pt-6 border-t border-white/10">
+                                    <p className="text-sm text-gray-400 text-center mb-4">ApÃ³s o pagamento, contate o dono com o comprovante em nosso Discord.</p>
+                                    <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer" className="w-full py-4 bg-[#5865F2] hover:bg-[#4752C4] text-white rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 btn-glow" style={{boxShadow: '0 0 20px rgba(88,101,242,0.4)'}}>
+                                        <Icon name="MessageSquare" size={20} /> JÃ¡ realizei o pagamento
+                                    </a>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="text-center py-12">
+                                <div className="w-20 h-20 mx-auto bg-red-500/20 text-red-500 rounded-full flex items-center justify-center mb-6">
+                                    <Icon name="XCircle" size={40} />
+                                </div>
+                                <h3 className="text-2xl font-bold mb-3">Pagamento Expirado</h3>
+                                <p className="text-gray-400 mb-8">O tempo para realizar o pagamento esgotou. Por favor, gere um novo pedido.</p>
+                                <button onClick={() => setTimeLeft(10 * 60)} className="w-full py-4 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-lg btn-glow">
+                                    Gerar Novo Pagamento
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        function Login({ onBack }) {
+            return (
+                <div className="min-h-[80vh] flex items-center justify-center py-20 px-6">
+                    <div className="max-w-md w-full glass-card rounded-3xl p-8 relative overflow-hidden">
+                        <button onClick={onBack} className="absolute top-6 left-6 text-gray-400 hover:text-white transition-colors">
+                            <Icon name="ArrowLeft" size={24} />
+                        </button>
+                        
+                        <div className="text-center mt-6 mb-8">
+                            <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-4 glow">
+                                <Icon name="Rabbit" size={32} color="#FFF" />
+                            </div>
+                            <h2 className="text-3xl font-bold mb-2">Bem-vindo de volta</h2>
+                            <p className="text-gray-400 text-sm">Acesse sua conta para gerenciar suas tarefas.</p>
+                        </div>
+
+                        <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); alert("Login funcionalidade simulada."); }}>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-400 mb-2">E-mail</label>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                                        <Icon name="Mail" size={18} />
+                                    </div>
+                                    <input type="email" required placeholder="seu@email.com" className="w-full bg-black/50 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white outline-none focus:border-primary transition-colors" />
+                                </div>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-400 mb-2">Senha</label>
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                                        <Icon name="Lock" size={18} />
+                                    </div>
+                                    <input type="password" required placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" className="w-full bg-black/50 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white outline-none focus:border-primary transition-colors" />
+                                </div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between text-sm">
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" className="rounded bg-black/50 border-white/10 text-primary focus:ring-primary" />
+                                    <span className="text-gray-400">Lembrar-me</span>
+                                </label>
+                                <a href="#" className="text-primary hover:underline">Esqueceu a senha?</a>
+                            </div>
+
+                            <button type="submit" className="w-full py-4 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold transition-all btn-glow mt-4">
+                                Entrar na Plataforma
+                            </button>
+                        </form>
+                        
+                        <p className="text-center text-sm text-gray-400 mt-8">
+                            Ainda nÃ£o tem conta? <a href="#planos" onClick={(e) => { e.preventDefault(); onBack(); setTimeout(() => document.getElementById('planos').scrollIntoView(), 100) }} className="text-primary hover:underline font-medium">Compre um plano</a>
+                        </p>
+                    </div>
+                </div>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer className="border-t border-white/5 py-12 relative z-10 bg-black/80">
+                    <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="flex items-center gap-2 opacity-80">
+                            <Icon name="Rabbit" size={20} className="text-primary" />
+                            <span className="font-bold">Bunny Tasks</span>
+                        </div>
+                        
+                        <p className="text-gray-500 text-sm">Â© {new Date().getFullYear()} Bunny Tasks. Todos os direitos reservados.</p>
+                        
+                        <div className="flex items-center gap-6 text-sm text-gray-400">
+                            <a href="#" className="hover:text-primary transition-colors">Termos de Uso</a>
+                            <a href="#" className="hover:text-primary transition-colors">PolÃ­tica de Privacidade</a>
+                            <a href={DISCORD_LINK} target="_blank" className="hover:text-primary transition-colors"><Icon name="MessageSquare" size={20} /></a>
+                        </div>
+                    </div>
+                </footer>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
     </script>
 </body>
 </html>
+
